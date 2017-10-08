@@ -32,6 +32,7 @@ Elastic Compute Cloud typically is used in three ways:
 * You can also create your own AMIS (preconfigured machine) by launching instance, configuring it and snapshotting it.
 * You can also use docker to provision spot instance state:  https://peteris.rocks/blog/persisting-state-between-aws-ec2-spot-instances/
 * You can also use EFS to provision state.
+* You can also use AWS Code Pipeline to deploy code to S3 and use on Spot Instances
 
 ### Spot Instance Demo
 * Launch Instance From Console
@@ -59,4 +60,4 @@ Security Groups inside VPC allow configuration of rules for inbound and outbound
 
 ### Programatic Access:  Python Boto and AWS CLI
 
-
+### AWS Code Pipeline
