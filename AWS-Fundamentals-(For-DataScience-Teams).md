@@ -29,13 +29,34 @@ Elastic Compute Cloud typically is used in three ways:
 * For Data Science teams, it is recommended to use Spot Instances as much as possible.
 * Spot instances can be used for as little as one penny for an hour (and they are billed by the second as of Oct. 3rd, 2017):  https://aws.amazon.com/about-aws/whats-new/2017/10/announcing-amazon-ec2-per-second-billing/
 * There are some useful tools for spot instances in this repo:  https://github.com/noahgift/spot_price_machine_learning
+* You can also create your own AMIS (preconfigured machine) by launching instance, configuring it and snapshotting it.
+* You can also use docker to provision spot instance state:  https://peteris.rocks/blog/persisting-state-between-aws-ec2-spot-instances/
+* You can also use EFS to provision state.
 
 ### Spot Instance Demo
 * Launch Instance From Console
 * Launch From Command-line
 * Show spot instance cluster recommender
 
+### VPC
 
+Reference:  https://aws.amazon.com/vpc/
+Virtual Private Cloud allows secure virtual networking between instances and between instances and outside world.
 
+Security Groups inside VPC allow configuration of rules for inbound and outbound access:  https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#SecurityGroups:sort=groupId
+
+#### VPC Demo
+
+* Show security group configurations
+
+#### Tips
+
+* Creating a dedicated VPN Server using a micro instance is a great idea: https://aws.amazon.com/marketplace/pp/B00MI40CAE
+
+### Attached Storage:  EBS and EFS
+
+### S3
+
+### Programatic Access:  Python Boto and AWS CLI
 
 
