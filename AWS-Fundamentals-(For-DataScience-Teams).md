@@ -70,3 +70,7 @@ Security Groups inside VPC allow configuration of rules for inbound and outbound
 ### AWS SNS
 
 ### AWS SQS
+
+### AWS Batch
+
+### AWS EMR
