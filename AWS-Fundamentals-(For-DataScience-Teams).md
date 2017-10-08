@@ -62,7 +62,11 @@ Security Groups inside VPC allow configuration of rules for inbound and outbound
 
 ### AWS Code Pipeline
 
+
+## Getting More Advanced
+
 ### AWS Lambda (Python functions, and Chalice Web Framework)
 
+### AWS SNS
 
-
+### AWS SQS
