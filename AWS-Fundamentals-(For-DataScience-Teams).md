@@ -208,6 +208,18 @@ phases:
 
 ### AWS Lambda (Python functions, and Chalice Web Framework)
 
+Lots of ways to run python functions (lambdas) in response to events.
+1. S3 events
+2. SNS events
+3. Log in events
+
+* Also can run as a serverless web framework via chalice:
+
+https://github.com/aws/chalice#python-serverless-microframework-for-aws
+
+
+
+
 ### AWS SNS
 
 Send messages and subscribe.  Lambdas can listen.
