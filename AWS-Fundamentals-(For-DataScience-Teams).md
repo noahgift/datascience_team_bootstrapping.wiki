@@ -140,6 +140,7 @@ aws --profile pragai s3 sync --delete data s3://ucdmsba
 
 # Demo S3 Sync
 
+* change contents of data folder on desktop and sync
 
 ### AWS Code Pipeline
 
@@ -176,6 +177,7 @@ phases:
 
 # Demo changes to PAWS
 
+* Change README file in pragia-aws directory
 
 ## Getting More Advanced
 
