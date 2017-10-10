@@ -140,6 +140,38 @@ aws --profile pragai s3 sync --delete data s3://ucdmsba
 
 ### AWS Code Pipeline
 
+Reference:  https://aws.amazon.com/codepipeline/
+Very comprehensive build and deploy system.  
+Need to create a buildspec.yml file:
+
+```yaml
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Upgrade Pip and install packages"
+      - pip install --upgrade pip
+      - make install
+            # create the aws dir
+      - mkdir -p ~/.aws/
+      # create fake credential file
+      - echo "[default]\naws_access_key_id = FakeKey\naws_secret_access_key = FakeKey\naws_session_token = FakeKey" > ~/.aws/credentials
+
+  build:
+    commands:
+      - echo "Run lint and test"
+      - make lint
+      #- PYTHONPATH=".";make test
+  post_build:
+    commands:
+      - echo "COPY Code TO S3"
+      - rm -rf ~/.aws
+      - aws s3 sync $CODEBUILD_SRC_DIR s3://pragai-aws/master --delete
+```
+
+
+#Demo changes to PAWS
 
 
 ## Getting More Advanced
@@ -148,8 +180,16 @@ aws --profile pragai s3 sync --delete data s3://ucdmsba
 
 ### AWS SNS
 
+Send messages and subscribe.  Lambdas can listen.
+
 ### AWS SQS
+
+Has both Standard and FIFO Queues.  Very easy interface
 
 ### AWS Batch
 
+Fully managed Batch job scheduling
+
 ### AWS EMR
+
+Managed Spark jobs and Hadoop jobs
