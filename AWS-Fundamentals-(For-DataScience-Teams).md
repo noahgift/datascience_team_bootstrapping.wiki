@@ -138,6 +138,9 @@ Example of syncing data to bucket
 aws --profile pragai s3 sync --delete data s3://ucdmsba
 ```
 
+# Demo S3 Sync
+
+
 ### AWS Code Pipeline
 
 Reference:  https://aws.amazon.com/codepipeline/
@@ -171,7 +174,7 @@ phases:
 ```
 
 
-#Demo changes to PAWS
+# Demo changes to PAWS
 
 
 ## Getting More Advanced
