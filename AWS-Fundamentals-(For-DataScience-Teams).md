@@ -145,8 +145,10 @@ aws --profile pragai s3 sync --delete data s3://ucdmsba
 ### AWS Code Pipeline
 
 Reference:  https://aws.amazon.com/codepipeline/
-Very comprehensive build and deploy system.  
-Need to create a buildspec.yml file:
+
+* Very comprehensive build and deploy system.
+* Recommended to use this or another build system to lint and test python code and jupyter notebooks.  
+* Need to create a buildspec.yml file:
 
 ```yaml
 version: 0.2
