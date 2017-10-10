@@ -111,7 +111,7 @@ Reference:  https://github.com/boto/boto3
 * To see some boto3 in action, look at this library:  https://github.com/noahgift/spot_price_machine_learning/blob/master/paws/spot_pricing_ml.py
 
 A lot is done in 2 lines of code.
-```
+```python
    client = boto3.client('ec2', region_name=region_name)
 
   response =client.describe_spot_price_history(InstanceTypes = list(names.values()),
