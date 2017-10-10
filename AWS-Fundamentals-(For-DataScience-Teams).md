@@ -124,12 +124,19 @@ Two flavors:
 * AWS Shell:  https://github.com/awslabs/aws-shell (In development, but worth a try)
 * AWS Command Line:
 
-Example:
+Follow instructions here to setup:  http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html.
+
+Example of listing items in a bucket:
 
 ```bash
-aws ec2 describe-instances
+aws --profile pragai s3 ls s3://ucdmsba
 ```
 
+Example of syncing data to bucket
+
+```bash
+aws --profile pragai s3 sync --delete data s3://ucdmsba
+```
 
 ### AWS Code Pipeline
 
