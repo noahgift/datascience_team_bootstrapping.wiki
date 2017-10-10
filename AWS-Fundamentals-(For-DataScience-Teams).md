@@ -37,6 +37,7 @@ Elastic Compute Cloud typically is used in three ways:
 * You can also use AWS Code Pipeline to deploy code to S3 and use on Spot Instances
 
 ### Spot Instance Demo
+
 * Launch Instance From Console
 * Launch From Command-line
 * Show spot instance cluster recommender
@@ -57,6 +58,34 @@ Security Groups inside VPC allow configuration of rules for inbound and outbound
 * Creating a dedicated VPN Server using a micro instance is a great idea: https://aws.amazon.com/marketplace/pp/B00MI40CAE
 
 ### Attached Storage:  EBS and EFS
+
+Two primary ways of attaching storage on AWS:  EBS (Elastic Block Storage) and EFS (Elastic File Systems).
+
+#### EBS
+
+* more general purpose, can be detached, snapshotted, and restored.  
+* Can be striped for higher performance:  RAID 0, to get very high Disk I/O say 300K IOPS
+* Each 100GB of storage gives 300 IOPS up to 3,334 size GB, which gives 10K IOPS max.
+* EBS can be used for linux and windows
+
+#### EFS
+
+* Can automatically grow 
+* Shared via NFS
+* Can map across Availability Zones
+
+
+Reference:  https://aws.amazon.com/efs/
+
+* Dynamically grows and shrinks both in size and IOPS as you use it or delete data.
+* exported via NFS (you don't need to managed NFS servers)
+* Great place to store persistent data, say source code that spot instances attach to.
+
+
+#### Note there are other types of storage as well:
+
+* HDFS (Can be used via EMR and/or Spark)
+* Instance storage (ephemeral).
 
 ### S3
 
