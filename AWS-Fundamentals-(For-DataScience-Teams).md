@@ -91,7 +91,7 @@ Reference:  https://aws.amazon.com/efs/
 
 Reference:  https://aws.amazon.com/s3/
 
-* Nine Nines reliability:  about 31.5569 milliseconds of downtime per year on average (essentially it is always up).
+* Nine Nines reliability:  about 31.5569 milliseconds of downtime per year on average (essentially it is always up). Further reference:  https://en.wikipedia.org/wiki/High_availability
 * Very cheap:  2 cents a GB (costs constantly drop)
 * Can access via console:  https://s3.console.aws.amazon.com/s3/home?region=us-east-1#
 * Can access through  AWS CLI
@@ -116,6 +116,20 @@ A lot is done in 2 lines of code.
   client.describe_spot_price_history(InstanceTypes = list(names.values()),
         ProductDescriptions = [product_description])
 ```
+
+#### AWS CLI:  AWS Command Line Interface
+Reference:  https://aws.amazon.com/cli/
+
+Two flavors:  
+* AWS Shell:  https://github.com/awslabs/aws-shell (In development, but worth a try)
+* AWS Command Line:
+
+Example:
+
+```bash
+aws ec2 describe-instances
+```
+
 
 ### AWS Code Pipeline
 
