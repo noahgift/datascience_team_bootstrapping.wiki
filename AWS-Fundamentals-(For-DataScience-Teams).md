@@ -36,6 +36,29 @@ Elastic Compute Cloud typically is used in three ways:
 * You can also use EFS to provision state.
 * You can also use AWS Code Pipeline to deploy code to S3 and use on Spot Instances
 
+# Example of running code on spot instance launch:
+
+```bash
+    cmds = """
+        #cloud-config
+        runcmd:
+         - echo "halt" | at now + {duration} min
+         - wget https://www.python.org/ftp/python/3.6.2/Python-3.6.2.tgz
+         - tar zxvf Python-3.6.2.tgz
+         - yum install -y gcc readline-devel sqlite-devel zlib-devel openssl-devel
+         - cd Python-3.6.2
+         - ./configure --with-ensurepip=install && make install
+         - cd ..
+         - aws s3 cp s3://pragai-aws/master master --recursive && cd master
+         - make setup
+         - source ~/.pragia-aws/bin/activate && make install
+         - ~/.pragia-aws/bin/python spot-price-ml.py describe > prices.txt
+         - aws s3 cp prices.txt s3://spot-jobs-output
+    """.format(duration=duration)
+    return cmds
+```
+
+
 ### Spot Instance Demo
 
 * Launch Instance From Console
