@@ -12,6 +12,8 @@
 
 * Don't check root API keys into Github, or ANY API keys.  Within minutes to hours someone will start mining bitcoins from your account.
 
+* Don't get burned by cost overruns, setup billing alerts immediately.
+
 # Services Overview
 
 ### EC2
