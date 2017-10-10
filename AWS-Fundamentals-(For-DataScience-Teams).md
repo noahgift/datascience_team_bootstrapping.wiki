@@ -87,11 +87,39 @@ Reference:  https://aws.amazon.com/efs/
 * HDFS (Can be used via EMR and/or Spark)
 * Instance storage (ephemeral).
 
-### S3
+### S3:  Simple Storage Service
 
-### Programatic Access:  Python Boto and AWS CLI
+Reference:  https://aws.amazon.com/s3/
+
+* Nine Nines reliability:  about 31.5569 milliseconds of downtime per year on average (essentially it is always up).
+* Very cheap:  2 cents a GB (costs constantly drop)
+* Can access via console:  https://s3.console.aws.amazon.com/s3/home?region=us-east-1#
+* Can access through  AWS CLI
+* Can access through Python Boto 3:https://github.com/boto/boto3  
+* Can be a Data Lake
+* Can also serve out statically hosted websites and assets: Hugo Sites, JSON files, etc.
+
+### Programatic Access:  Python Boto3 and AWS CLI
+
+Two most common programatic ways to talk to AWS are via Python's Boto3 library and AWS CLI:
+
+#### Python Boto3
+
+Reference:  https://github.com/boto/boto3
+
+* To get started follow quickstart guide:  https://github.com/boto/boto3#quick-start 
+* To see some boto3 in action, look at this library:  https://github.com/noahgift/spot_price_machine_learning/blob/master/paws/spot_pricing_ml.py
+
+A lot is done in 2 lines of code.
+```
+   client = boto3.client('ec2', region_name=region_name)
+
+  response =client.describe_spot_price_history(InstanceTypes = list(names.values()),
+        ProductDescriptions = [product_description])
+```
 
 ### AWS Code Pipeline
+
 
 
 ## Getting More Advanced
