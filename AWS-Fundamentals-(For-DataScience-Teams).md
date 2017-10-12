@@ -34,8 +34,8 @@ http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html
 
 3. Create a security group
 $ aws ec2 create-security-group --group-name devenv-sg --description "security group for development environment in EC2"
-The group-name is "devenv-sg" here, you can change it into any name you like. So as the description. 
-The terminal will return something like {"GroupId": "sg-bdc8bddb"}. We will use this group id later.
+* The group-name is "devenv-sg" here, you can change it into any name you like. So as the description. 
+* The terminal will return something like {"GroupId": "sg-bdc8bddb"}. We will use this group id later.
 
 4. Add a rule for the security group that allows incoming traffic
 $ aws ec2 authorize-security-group-ingress --group-name devenv-sg --protocol tcp --port 22 --cidr 0.0.0.0/0
