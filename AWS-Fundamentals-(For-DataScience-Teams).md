@@ -26,6 +26,47 @@ Elastic Compute Cloud typically is used in three ways:
 * Spot Instance:  You can save up to 90% of on demand price, and are billed by the second.
 * Reserved instances:  You can up to 75% if you do a 1-3 year commitment.  Great if you know you need a resource running 24/7.
 
+#Use Terminal to Create and Connect to an Instance
+1. Install the AWS Command Line Interface  http://docs.aws.amazon.com/cli/latest/userguide/awscli-install-windows.html
+
+2. Create an user account, get AWS Access Key ID and AWS Secret Access Key, use $ aws configure to connect to your account
+http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html
+
+3. Create a security group
+$ aws ec2 create-security-group --group-name devenv-sg --description "security group for development environment in EC2"
+The group-name is "devenv-sg" here, you can change it into any name you like. So as the description. 
+The terminal will return something like {"GroupId": "sg-bdc8bddb"}. We will use this group id later.
+
+4. Add a rule for the security group that allows incoming traffic
+$ aws ec2 authorize-security-group-ingress --group-name devenv-sg --protocol tcp --port 22 --cidr 0.0.0.0/0
+The group-name should be the same as what you set in step 3.
+(I have no idea how to set the cidr to something other than 0.0.0.0/0)
+
+5.Create a key pair, which allows you to connect to the instance
+$ aws ec2 create-key-pair --key-name devenv-key --query "KeyMaterial" --output text > C:\Users\yiqin\Dropbox\UCD\AWS\devenv-key.pem
+The key-name here is " devenv-key", you can change it to whatever you like. 
+The output path should be somewhere you can find. The "devenv-key.pem" file will download to that path, and will be used later.
+
+6. Launch the instance
+$ aws ec2 run-instances --image-id ami-02eada62 --security-group-ids sg-bdc8bddb --count 1 --instance-type t2.micro --key-name devenv-key --query “Instances[0].InstanceId”
+For --image-id ami-02eada62, "ami-02eada62" is the Amazon Machine Image (AMI) that Amazon EC2 uses. If you want to launch the instance manually, you can find the machine after clicking "launch instance" under "Instances". 
+For --security-group-ids sg-bdc8bddb, use the group id we get from step 3.
+For --instance-type t2.micro, different type different price, try to use a cheaper one.
+For --key-name devenv-key, use the key name you created in step 5. 
+For --query “Instances[0].InstanceId”, it ask for returning the instance id. 
+Something like "i-0a900d45e0def23c6" will be returned. This id will be used in next step.
+
+7. Retrieve the public IP address that you will use to connect to the instance
+$ aws ec2 describe-instances --instance-ids "i-0a900d45e0def23c6" --query "Reservations[0].Instances[0].PublicIpAddress"
+Use the instance id you get from step 6. Something like "54.153.20.57" will be returned. 
+
+8. Download putty.exe and puttygen.exe from https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+Open puttygen.exe, click “Load”, open the "devenv-key.pem" file from step 5. Click save private key, so that you convert your private key to a “.ppk” file.
+Open putty.exe. Enter the public IP address of the instance in the Host Name field.
+Click Connect > Data, enter “ec2-user” into username.
+Click Connection > SSH > Auth, and click Browse to select your “.ppk” file, then click Open to connect.
+Play with your instance, use “halt” to stop the instance. 
+
 #### Tips
 
 * For Data Science teams, it is recommended to use Spot Instances as much as possible.
@@ -235,3 +276,4 @@ Fully managed Batch job scheduling
 ### AWS EMR
 
 Managed Spark jobs and Hadoop jobs
+
