@@ -33,19 +33,19 @@ Elastic Compute Cloud typically is used in three ways:
 http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html
 
 3. Create a security group
-$ aws ec2 create-security-group --group-name devenv-sg --description "security group for development environment in EC2"
+* $ aws ec2 create-security-group --group-name devenv-sg --description "security group for development environment in EC2"
 * The group-name is "devenv-sg" here, you can change it into any name you like. So as the description. 
 * The terminal will return something like {"GroupId": "sg-bdc8bddb"}. We will use this group id later.
 
 4. Add a rule for the security group that allows incoming traffic
-$ aws ec2 authorize-security-group-ingress --group-name devenv-sg --protocol tcp --port 22 --cidr 0.0.0.0/0
-The group-name should be the same as what you set in step 3.
+* $ aws ec2 authorize-security-group-ingress --group-name devenv-sg --protocol tcp --port 22 --cidr 0.0.0.0/0
+* The group-name should be the same as what you set in step 3.
 (I have no idea how to set the cidr to something other than 0.0.0.0/0)
 
 5. Create a key pair, which allows you to connect to the instance
-$ aws ec2 create-key-pair --key-name devenv-key --query "KeyMaterial" --output text > C:\Users\yiqin\Dropbox\UCD\AWS\devenv-key.pem
-The key-name here is " devenv-key", you can change it to whatever you like. 
-The output path should be somewhere you can find. The "devenv-key.pem" file will download to that path, and will be used later.
+* $ aws ec2 create-key-pair --key-name devenv-key --query "KeyMaterial" --output text > C:\Users\yiqin\Dropbox\UCD\AWS\devenv-key.pem
+* The key-name here is " devenv-key", you can change it to whatever you like. 
+*　The output path should be somewhere you can find. The "devenv-key.pem" file will download to that path, and will be used later.
 
 6. Launch the instance
 $ aws ec2 run-instances --image-id ami-02eada62 --security-group-ids sg-bdc8bddb --count 1 --instance-type t2.micro --key-name devenv-key --query “Instances[0].InstanceId”
