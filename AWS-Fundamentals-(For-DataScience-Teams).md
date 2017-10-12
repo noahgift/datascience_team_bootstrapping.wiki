@@ -42,7 +42,7 @@ $ aws ec2 authorize-security-group-ingress --group-name devenv-sg --protocol tcp
 The group-name should be the same as what you set in step 3.
 (I have no idea how to set the cidr to something other than 0.0.0.0/0)
 
-5.Create a key pair, which allows you to connect to the instance
+5. Create a key pair, which allows you to connect to the instance
 $ aws ec2 create-key-pair --key-name devenv-key --query "KeyMaterial" --output text > C:\Users\yiqin\Dropbox\UCD\AWS\devenv-key.pem
 The key-name here is " devenv-key", you can change it to whatever you like. 
 The output path should be somewhere you can find. The "devenv-key.pem" file will download to that path, and will be used later.
