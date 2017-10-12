@@ -26,7 +26,7 @@ Elastic Compute Cloud typically is used in three ways:
 * Spot Instance:  You can save up to 90% of on demand price, and are billed by the second.
 * Reserved instances:  You can up to 75% if you do a 1-3 year commitment.  Great if you know you need a resource running 24/7.
 
-#Use Terminal to Create and Connect to an Instance
+### Use Terminal to Create and Connect to an Instance
 1. Install the AWS Command Line Interface  http://docs.aws.amazon.com/cli/latest/userguide/awscli-install-windows.html
 
 2. Create an user account, get AWS Access Key ID and AWS Secret Access Key, use $ aws configure to connect to your account
