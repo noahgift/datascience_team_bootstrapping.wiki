@@ -48,24 +48,24 @@ http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html
 *　The output path should be somewhere you can find. The "devenv-key.pem" file will download to that path, and will be used later.
 
 6. Launch the instance
-$ aws ec2 run-instances --image-id ami-02eada62 --security-group-ids sg-bdc8bddb --count 1 --instance-type t2.micro --key-name devenv-key --query “Instances[0].InstanceId”
-For --image-id ami-02eada62, "ami-02eada62" is the Amazon Machine Image (AMI) that Amazon EC2 uses. If you want to launch the instance manually, you can find the machine after clicking "launch instance" under "Instances". 
-For --security-group-ids sg-bdc8bddb, use the group id we get from step 3.
-For --instance-type t2.micro, different type different price, try to use a cheaper one.
-For --key-name devenv-key, use the key name you created in step 5. 
-For --query “Instances[0].InstanceId”, it ask for returning the instance id. 
-Something like "i-0a900d45e0def23c6" will be returned. This id will be used in next step.
+* $ aws ec2 run-instances --image-id ami-02eada62 --security-group-ids sg-bdc8bddb --count 1 --instance-type t2.micro --key-name devenv-key --query “Instances[0].InstanceId”
+* For --image-id ami-02eada62, "ami-02eada62" is the Amazon Machine Image (AMI) that Amazon EC2 uses. If you want to launch the instance manually, you can find the machine after clicking "launch instance" under "Instances". 
+* For --security-group-ids sg-bdc8bddb, use the group id we get from step 3.
+* For --instance-type t2.micro, different type different price, try to use a cheaper one.
+* For --key-name devenv-key, use the key name you created in step 5. 
+* For --query “Instances[0].InstanceId”, it ask for returning the instance id. 
+* Something like "i-0a900d45e0def23c6" will be returned. This id will be used in next step.
 
 7. Retrieve the public IP address that you will use to connect to the instance
-$ aws ec2 describe-instances --instance-ids "i-0a900d45e0def23c6" --query "Reservations[0].Instances[0].PublicIpAddress"
-Use the instance id you get from step 6. Something like "54.153.20.57" will be returned. 
+* $ aws ec2 describe-instances --instance-ids "i-0a900d45e0def23c6" --query "Reservations[0].Instances[0].PublicIpAddress"
+* Use the instance id you get from step 6. Something like "54.153.20.57" will be returned. 
 
 8. Download putty.exe and puttygen.exe from https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
-Open puttygen.exe, click “Load”, open the "devenv-key.pem" file from step 5. Click save private key, so that you convert your private key to a “.ppk” file.
-Open putty.exe. Enter the public IP address of the instance in the Host Name field.
-Click Connect > Data, enter “ec2-user” into username.
-Click Connection > SSH > Auth, and click Browse to select your “.ppk” file, then click Open to connect.
-Play with your instance, use “halt” to stop the instance. 
+* Open puttygen.exe, click “Load”, open the "devenv-key.pem" file from step 5. Click save private key, so that you convert your private key to a “.ppk” file.
+* Open putty.exe. Enter the public IP address of the instance in the Host Name field.
+* Click Connect > Data, enter “ec2-user” into username.
+* Click Connection > SSH > Auth, and click Browse to select your “.ppk” file, then click Open to connect.
+* Play with your instance, use “halt” to stop the instance. 
 
 #### Tips
 
